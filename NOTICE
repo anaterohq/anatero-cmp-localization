@@ -1,0 +1,40 @@
+anatero-cmp-localization
+Copyright 2026 Anatero
+
+The code in this repository is licensed under the Apache License, Version 2.0 (LICENSE).
+
+The fonts it ships are not: they are Noto Sans, licensed under the SIL Open Font License, Version 1.1. Each font's
+copyright notice and the full licence text are in
+localization/src/commonMain/composeResources/files/fonts/<Font>-OFL.txt, which the published artifact carries as
+Compose resources next to the fonts.
+
+Noto Sans Arabic (web font: font/noto_sans_arabic.ttf)
+  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/arabic)
+  Designed by the Monotype Design Team, Nadine Chahine, Nizar Qandah and Khaled Hosny.
+  Licence: files/fonts/NotoSansArabic-OFL.txt
+
+Noto Sans Devanagari (web font: font/noto_sans_devanagari.ttf)
+  Copyright 2022 The Noto Project Authors (https://github.com/notofonts/devanagari)
+  Designed by Jelle Bosma and the Monotype Design Team.
+  Licence: files/fonts/NotoSansDevanagari-OFL.txt
+
+Noto Sans Hebrew (web font: font/noto_sans_hebrew.ttf)
+  Copyright 2022-2024 The Noto Project Authors (https://github.com/notofonts/hebrew)
+  Designed by Ben Nathan.
+  Licence: files/fonts/NotoSansHebrew-OFL.txt
+
+Noto Sans JP (web font: font/noto_sans_jp.otf)
+  Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+  Designed by Ryoko Nishizuka, Paul D. Hunt, Sandoll Communications, Soo-young Jang and Joo-yeon Kang.
+  Licence: files/fonts/NotoSansJP-OFL.txt
+
+Noto Sans SC (web font: font/noto_sans_sc.otf)
+  Copyright 2014-2021 Adobe (http://www.adobe.com/), with Reserved Font Name 'Source'
+  Designed by Ryoko Nishizuka, Paul D. Hunt, Sandoll Communications, Soo-young Jang and Joo-yeon Kang.
+  Licence: files/fonts/NotoSansSC-OFL.txt
+
+The language-name fonts (font/language_names_arabic.ttf, font/language_names_devanagari.ttf,
+font/language_names_hebrew.ttf and font/language_names_cjk.otf) are Modified Versions under the same licence: subsets
+of Noto Sans Arabic, Noto Sans Devanagari, Noto Sans Hebrew and Noto Sans JP respectively, holding only the glyphs of
+the language names, made with scripts/make-language-name-fonts.py. They keep their Noto names and use no Reserved
+Font Name. Noto is a trademark of Google LLC.
