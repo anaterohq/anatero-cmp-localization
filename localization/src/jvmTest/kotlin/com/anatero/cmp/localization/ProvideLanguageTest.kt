@@ -8,10 +8,8 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.test.ExperimentalTestApi
 import androidx.compose.ui.test.v2.runComposeUiTest
 import androidx.compose.ui.unit.LayoutDirection
-import com.anatero.cmp.localization.resources.Res
-import com.anatero.cmp.localization.resources.greeting
-import org.jetbrains.compose.resources.stringResource
 import java.util.Locale
+import androidx.compose.ui.text.intl.Locale as ComposeLocale
 import kotlin.test.AfterTest
 import kotlin.test.BeforeTest
 import kotlin.test.Test
@@ -33,54 +31,50 @@ class ProvideLanguageTest {
     }
 
     @Test
-    fun stringsSwitchWithTheLanguage() = runComposeUiTest {
-        var language by mutableStateOf(AppLanguage.EN)
-        var text = ""
-        setContent { ProvideLanguage(language) { text = stringResource(Res.string.greeting) } }
+    fun theLocaleComposeResourcesReadSwitchesWithTheLanguage() = runComposeUiTest {
+        var language by mutableStateOf(english)
+        var read = ""
+        setContent { ProvideLanguage(language) { read = ComposeLocale.current.language } }
         waitForIdle()
-        assertEquals("Hello", text)
+        assertEquals("en", read)
 
-        language = AppLanguage.FR
+        language = french
         waitForIdle()
-        assertEquals("Bonjour", text)
+        assertEquals("fr", read)
 
-        language = AppLanguage.HE
+        language = hebrew
         waitForIdle()
-        assertEquals("שלום", text)
-
-        language = AppLanguage.DE
-        waitForIdle()
-        assertEquals("Hello", text, "a language without its own strings falls back to the default ones")
+        assertEquals("he", read)
     }
 
     @Test
     fun appLocaleFollowsTheLanguage() = runComposeUiTest {
-        var language by mutableStateOf(AppLanguage.JA)
+        var language by mutableStateOf(japanese)
         var locale = ""
         setContent { ProvideLanguage(language) { locale = appLocale() } }
         waitForIdle()
         assertEquals("ja", locale)
 
-        language = AppLanguage.PT
+        language = portuguese
         waitForIdle()
         assertEquals("pt", locale)
     }
 
     @Test
     fun arabicAndHebrewLayOutRightToLeftAndTheRestLeftToRight() = runComposeUiTest {
-        var language by mutableStateOf(AppLanguage.EN)
+        var language by mutableStateOf(english)
         var direction: LayoutDirection? = null
         setContent { ProvideLanguage(language) { direction = LocalLayoutDirection.current } }
-        for (each in AppLanguage.entries) {
+        for (each in languages) {
             language = each
             waitForIdle()
-            assertEquals(if (each == AppLanguage.AR || each == AppLanguage.HE) LayoutDirection.Rtl else LayoutDirection.Ltr, direction, each.code)
+            assertEquals(if (each == arabic || each == hebrew) LayoutDirection.Rtl else LayoutDirection.Ltr, direction, each.code)
         }
     }
 
     @Test
     fun recomposingWithTheSameLanguageDoesNotApplyItAgain() = runComposeUiTest {
-        var language by mutableStateOf(AppLanguage.FR)
+        var language by mutableStateOf(french)
         var tick by mutableStateOf(0)
         var contentSaw = -1
         val contents: List<@Composable () -> Unit> = listOf({ contentSaw = 0 }, { contentSaw = 1 })
@@ -94,7 +88,7 @@ class ProvideLanguageTest {
         assertEquals(1, contentSaw, "the provider recomposed with new content")
         assertEquals(Locale.KOREAN, Locale.getDefault(), "the same language is not applied again")
 
-        language = AppLanguage.DE
+        language = german
         waitForIdle()
         assertEquals("de", Locale.getDefault().language, "a new language is applied")
     }

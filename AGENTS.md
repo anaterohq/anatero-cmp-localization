@@ -1,6 +1,7 @@
 # anatero-cmp-localization
 
-An Anatero KMP library. Read the README first. The rules every Anatero library follows:
+An Anatero KMP library. Read the README first. It ships no content (no languages, strings, flags, fonts or other
+resources) and no DI: each app brings its own through the API. The rules every Anatero library follows:
 
 - One repo, one version, released from a tag `v<version>` (the `release` workflow publishes to Maven Central, signed).
 - Group `com.anatero.kmp` for a library without Compose, `com.anatero.cmp` with it. The package follows the artifact.

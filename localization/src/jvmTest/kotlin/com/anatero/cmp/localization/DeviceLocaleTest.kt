@@ -34,7 +34,7 @@ class DeviceLocaleTest {
         val system = System.getProperty("user.language")
         try {
             Locale.setDefault(if (system == "ja") Locale.KOREAN else Locale.JAPANESE)
-            assertEquals(AppLanguage.resolve(saved = null, device = system), AppLanguage.resolve(saved = null))
+            assertEquals(AppLanguage.resolve(null, system, languages, english), AppLanguage.resolve(null, languages = languages, fallback = english))
         } finally {
             Locale.setDefault(saved)
         }

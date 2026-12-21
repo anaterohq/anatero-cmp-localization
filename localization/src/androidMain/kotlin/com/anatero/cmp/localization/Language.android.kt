@@ -29,7 +29,7 @@ internal actual fun provideAppLocale(value: String?): ProvidedValue<*> {
 }
 
 @Composable
-public actual fun rememberScriptFamily(language: AppLanguage): FontFamily? = null
+public actual fun rememberScriptFamily(path: String?, readBytes: suspend (path: String) -> ByteArray): FontFamily? = null
 
 internal actual val deviceLanguage: String
     get() = Resources.getSystem().configuration.locales[0].toLanguageTag()
