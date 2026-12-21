@@ -1,0 +1,35 @@
+// Klib ABI Dump
+// Targets: [iosArm64, iosSimulatorArm64, wasmJs]
+// Rendering settings:
+// - Signature version: 2
+// - Show manifest properties: true
+// - Show declarations: true
+
+// Library unique name: <com.anatero.cmp:localization>
+final class com.anatero.cmp.localization/AppLanguage { // com.anatero.cmp.localization/AppLanguage|null[0]
+    constructor <init>(kotlin/String, kotlin/String, kotlin/Boolean = ...) // com.anatero.cmp.localization/AppLanguage.<init>|<init>(kotlin.String;kotlin.String;kotlin.Boolean){}[0]
+
+    final val code // com.anatero.cmp.localization/AppLanguage.code|{}code[0]
+        final fun <get-code>(): kotlin/String // com.anatero.cmp.localization/AppLanguage.code.<get-code>|<get-code>(){}[0]
+    final val nativeName // com.anatero.cmp.localization/AppLanguage.nativeName|{}nativeName[0]
+        final fun <get-nativeName>(): kotlin/String // com.anatero.cmp.localization/AppLanguage.nativeName.<get-nativeName>|<get-nativeName>(){}[0]
+    final val rtl // com.anatero.cmp.localization/AppLanguage.rtl|{}rtl[0]
+        final fun <get-rtl>(): kotlin/Boolean // com.anatero.cmp.localization/AppLanguage.rtl.<get-rtl>|<get-rtl>(){}[0]
+
+    final fun equals(kotlin/Any?): kotlin/Boolean // com.anatero.cmp.localization/AppLanguage.equals|equals(kotlin.Any?){}[0]
+    final fun hashCode(): kotlin/Int // com.anatero.cmp.localization/AppLanguage.hashCode|hashCode(){}[0]
+    final fun toString(): kotlin/String // com.anatero.cmp.localization/AppLanguage.toString|toString(){}[0]
+
+    final object Companion { // com.anatero.cmp.localization/AppLanguage.Companion|null[0]
+        final fun resolve(kotlin/String?, kotlin/String = ..., kotlin.collections/List<com.anatero.cmp.localization/AppLanguage>, com.anatero.cmp.localization/AppLanguage): com.anatero.cmp.localization/AppLanguage // com.anatero.cmp.localization/AppLanguage.Companion.resolve|resolve(kotlin.String?;kotlin.String;kotlin.collections.List<com.anatero.cmp.localization.AppLanguage>;com.anatero.cmp.localization.AppLanguage){}[0]
+    }
+}
+
+final val com.anatero.cmp.localization/com_anatero_cmp_localization_AppLanguage$stableprop // com.anatero.cmp.localization/com_anatero_cmp_localization_AppLanguage$stableprop|#static{}com_anatero_cmp_localization_AppLanguage$stableprop[0]
+final val com.anatero.cmp.localization/deviceRegion // com.anatero.cmp.localization/deviceRegion|{}deviceRegion[0]
+    final fun <get-deviceRegion>(): kotlin/String? // com.anatero.cmp.localization/deviceRegion.<get-deviceRegion>|<get-deviceRegion>(){}[0]
+
+final fun com.anatero.cmp.localization/ProvideLanguage(com.anatero.cmp.localization/AppLanguage, kotlin/Function2<androidx.compose.runtime/Composer, kotlin/Int, kotlin/Unit>, androidx.compose.runtime/Composer?, kotlin/Int) // com.anatero.cmp.localization/ProvideLanguage|ProvideLanguage(com.anatero.cmp.localization.AppLanguage;kotlin.Function2<androidx.compose.runtime.Composer,kotlin.Int,kotlin.Unit>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.anatero.cmp.localization/appLocale(androidx.compose.runtime/Composer?, kotlin/Int): kotlin/String // com.anatero.cmp.localization/appLocale|appLocale(androidx.compose.runtime.Composer?;kotlin.Int){}[0]
+final fun com.anatero.cmp.localization/com_anatero_cmp_localization_AppLanguage$stableprop_getter(): kotlin/Int // com.anatero.cmp.localization/com_anatero_cmp_localization_AppLanguage$stableprop_getter|com_anatero_cmp_localization_AppLanguage$stableprop_getter(){}[0]
+final fun com.anatero.cmp.localization/rememberScriptFamily(kotlin/String?, kotlin.coroutines/SuspendFunction1<kotlin/String, kotlin/ByteArray>, androidx.compose.runtime/Composer?, kotlin/Int): androidx.compose.ui.text.font/FontFamily? // com.anatero.cmp.localization/rememberScriptFamily|rememberScriptFamily(kotlin.String?;kotlin.coroutines.SuspendFunction1<kotlin.String,kotlin.ByteArray>;androidx.compose.runtime.Composer?;kotlin.Int){}[0]

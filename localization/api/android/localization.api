@@ -1,0 +1,28 @@
+public final class com/anatero/cmp/localization/AppLanguage {
+	public static final field $stable I
+	public static final field Companion Lcom/anatero/cmp/localization/AppLanguage$Companion;
+	public fun <init> (Ljava/lang/String;Ljava/lang/String;Z)V
+	public synthetic fun <init> (Ljava/lang/String;Ljava/lang/String;ZILkotlin/jvm/internal/DefaultConstructorMarker;)V
+	public fun equals (Ljava/lang/Object;)Z
+	public final fun getCode ()Ljava/lang/String;
+	public final fun getNativeName ()Ljava/lang/String;
+	public final fun getRtl ()Z
+	public fun hashCode ()I
+	public fun toString ()Ljava/lang/String;
+}
+
+public final class com/anatero/cmp/localization/AppLanguage$Companion {
+	public final fun resolve (Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/anatero/cmp/localization/AppLanguage;)Lcom/anatero/cmp/localization/AppLanguage;
+	public static synthetic fun resolve$default (Lcom/anatero/cmp/localization/AppLanguage$Companion;Ljava/lang/String;Ljava/lang/String;Ljava/util/List;Lcom/anatero/cmp/localization/AppLanguage;ILjava/lang/Object;)Lcom/anatero/cmp/localization/AppLanguage;
+}
+
+public final class com/anatero/cmp/localization/LanguageKt {
+	public static final fun ProvideLanguage (Lcom/anatero/cmp/localization/AppLanguage;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)V
+}
+
+public final class com/anatero/cmp/localization/Language_androidKt {
+	public static final fun appLocale (Landroidx/compose/runtime/Composer;I)Ljava/lang/String;
+	public static final fun getDeviceRegion ()Ljava/lang/String;
+	public static final fun rememberScriptFamily (Ljava/lang/String;Lkotlin/jvm/functions/Function2;Landroidx/compose/runtime/Composer;I)Landroidx/compose/ui/text/font/FontFamily;
+}
+
