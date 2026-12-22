@@ -23,8 +23,8 @@ It ships no content: no languages, no strings, no flags, no fonts. Your app deci
 
 ```kotlin
 kotlin.sourceSets.commonMain.dependencies {
-    implementation("com.anatero.cmp:localization:1.0.0")
-    // or, once the Anatero catalog lists 1.0.0: implementation(anatero.localization)
+    implementation("com.anatero.cmp:localization:1.0.1")
+    // or, once the Anatero catalog lists 1.0.1: implementation(anatero.localization)
 }
 ```
 
@@ -86,7 +86,7 @@ Fonts you ship carry their own licence (Noto is under the SIL Open Font License)
 
 ### Web
 
-On web, Compose resources read `navigator.languages`. Add this script to your `index.html`, before the app's script, or the switch does nothing there:
+On web, Compose resources read `navigator.languages`, and read it again on the window's `languagechange` event, which the library fires when the language changes. Add this script to your `index.html`, before the app's script, or the switch does nothing there:
 
 ```html
 <script>

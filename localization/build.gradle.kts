@@ -15,5 +15,8 @@ kotlin {
             implementation(anatero.compose.ui.test)
             implementation(compose.desktop.currentOs)
         }
+        wasmJsTest.dependencies {
+            implementation(anatero.compose.ui.test)
+        }
     }
 }
