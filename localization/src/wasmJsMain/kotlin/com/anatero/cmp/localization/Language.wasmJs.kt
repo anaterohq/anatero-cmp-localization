@@ -18,6 +18,10 @@ private external object Window {
     var __customLocale: String?
 }
 
+/** Compose reads `navigator.languages` when it starts, and again only on this event. */
+@OptIn(ExperimentalWasmJsInterop::class)
+private fun announceLanguageChange(): Unit = js("{ window.dispatchEvent(new Event('languagechange')); }")
+
 private val LocalLocale = staticCompositionLocalOf { Locale.current }
 
 @Composable
@@ -26,7 +30,11 @@ public actual fun appLocale(): String = LocalLocale.current.toString()
 @Composable
 internal actual fun provideAppLocale(value: String?): ProvidedValue<*> {
     val locale = remember(value) {
-        Window.__customLocale = value?.replace('_', '-')
+        val custom = value?.replace('_', '-')
+        if (Window.__customLocale != custom) {
+            Window.__customLocale = custom
+            announceLanguageChange()
+        }
         Locale.current
     }
     return LocalLocale.provides(locale)
